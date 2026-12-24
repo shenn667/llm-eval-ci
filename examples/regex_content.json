@@ -1,0 +1,31 @@
+[
+  {
+    "id": "reference_format",
+    "prompt": "Reply with the sample reference AB-204.",
+    "stub": {"output": "AB-204"},
+    "checks": [
+      {"name": "regex", "params": {"pattern": "^[A-Z]{2}-[0-9]{3}$"}}
+    ],
+    "note": "The anchored regex checks the shape of the whole reference."
+  },
+  {
+    "id": "status_text",
+    "prompt": "Report the example's ready status in one line.",
+    "stub": {"output": "Status: ready"},
+    "checks": [
+      {"name": "contains", "params": {"text": "ready"}},
+      {"name": "not_contains", "params": {"text": "pending"}}
+    ],
+    "note": "Content checks match literal, case-sensitive text."
+  },
+  {
+    "id": "status_in_multiline_report",
+    "prompt": "Return a heading followed by a status line.",
+    "stub": {"output": "Example report\nStatus: READY"},
+    "checks": [
+      {"name": "regex", "params": {"pattern": "^status: ready$", "flags": ["IGNORECASE", "MULTILINE"]}},
+      {"name": "contains", "params": {"text": "Example report"}}
+    ],
+    "note": "Flags let the regex match a single line without case sensitivity."
+  }
+]

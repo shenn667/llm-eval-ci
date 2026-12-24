@@ -46,7 +46,15 @@ Bring your own model with one function: `ModelFn(prompt) -> {"output": str, "usa
 
 ## CLI demo
 
-Three pedagogical suites ship in `examples/`. Green one first:
+Start with the passing example for regular expressions and literal content.
+
+```bash
+python -m llm_eval run examples/regex_content.json
+```
+
+It uses recorded stub answers to demonstrate `regex`, `contains` and `not_contains` without calling a model.
+
+The basic suite demonstrates how a failed check is reported.
 
 ```bash
 python -m llm_eval run examples/basic.json --report report.md --json report.json

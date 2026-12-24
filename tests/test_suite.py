@@ -1,6 +1,7 @@
 """Suite loading + runner (SPEC_CASES.md §2/§4/§5)."""
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -22,6 +23,13 @@ def write(path, text):
 
 def ok_model(prompt):
     return {"output": "hello world", "usage": {"tokens": 5, "cost_usd": 0.0001}}
+
+
+def test_load_regex_content_example():
+    example = Path(__file__).resolve().parents[1] / "examples" / "regex_content.json"
+    cases, errors, skipped = load_suite_file(example)
+    assert not errors and skipped == 0
+    assert [case.id for case in cases] == ["reference_format", "status_text", "status_in_multiline_report"]
 
 
 def test_load_jsonl_ok(tmp_path):
